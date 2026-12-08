@@ -5,6 +5,18 @@ const offerPicks = products.filter(
   (product) => product.inStock && product.price <= 10_000,
 );
 
+const demoDiscountPercentages: Record<string, number> = {
+  "EMEET GeniusCall HS50 Headset": 10,
+  "DG08 Bone Conduction Headphones": 15,
+  "Digital Display Mini Handheld Fan": 20,
+  "Inbertec Noise-Cancelling Headset": 15,
+  "UTIM USB Flash Drive": 10,
+  "Laptop RAM": 12,
+  "EMEET R2 Webcam": 20,
+  "EMEET UB200T Headset": 15,
+  "120W 5-Port Fast Charger": 10,
+};
+
 export default function OffersPage() {
   return (
     <main className="flex-1 bg-[#f7f8fa]">
@@ -30,18 +42,28 @@ export default function OffersPage() {
               </p>
             </div>
             <p className="text-xs font-medium text-[#64748b]">
-              Sample prices · No live discounts
+              Sample prices & offer percentages · No live discounts
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-            {offerPicks.map((product) => (
-              <ProductCard
-                key={product.name}
-                product={product}
-                compact
-              />
-            ))}
+            {offerPicks.map((product) => {
+              const discountPercent = demoDiscountPercentages[product.name];
+              if (discountPercent === undefined) {
+                throw new Error(
+                  `Missing demo discount percentage for ${product.name}`,
+                );
+              }
+
+              return (
+                <ProductCard
+                  key={product.name}
+                  product={product}
+                  compact
+                  demoDiscountPercent={discountPercent}
+                />
+              );
+            })}
           </div>
         </section>
       </div>

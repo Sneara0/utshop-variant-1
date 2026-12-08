@@ -8,9 +8,11 @@ import type { Product } from "@/data/products";
 export default function ProductCard({
   product,
   compact = false,
+  demoDiscountPercent,
 }: {
   product: Product;
   compact?: boolean;
+  demoDiscountPercent?: number;
 }) {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [isInCart, setIsInCart] = useState(false);
@@ -39,6 +41,11 @@ export default function ProductCard({
             compact ? "p-2" : "p-3"
           }`}
         />
+        {demoDiscountPercent !== undefined && (
+          <span className="absolute left-2 top-2 rounded-full bg-[#ff5a1f] px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
+            {demoDiscountPercent}% OFF
+          </span>
+        )}
         <button
           type="button"
           onClick={() => setIsWishlisted((value) => !value)}

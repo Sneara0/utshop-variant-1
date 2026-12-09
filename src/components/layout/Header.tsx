@@ -28,72 +28,76 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
 
   return (
     <header id="top" className="sticky top-0 z-[100] w-full bg-white text-[#17253d]">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 md:h-[86px] md:flex-nowrap md:gap-4 md:px-6 md:py-0 lg:px-8">
-        {brand}
+      <div className="border-b border-[#e9edf3] bg-gradient-to-r from-[#fff8f3] via-white to-[#f8fafc]">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 md:h-[86px] md:flex-nowrap md:gap-4 md:px-6 md:py-0 lg:px-8">
+          {brand}
 
-        <form
-          role="search"
-          className="order-last mx-0 flex h-10 w-full basis-full items-center rounded-[7px] border border-[#d4dae4] bg-white px-3.5 md:order-none md:mx-auto md:h-[46px] md:w-full md:max-w-[520px] md:flex-1 md:basis-auto"
-        >
-          <Search className="mr-2.5 size-[19px] shrink-0 text-[#64748b]" />
-          <input
-            type="search"
-            aria-label="Search products"
-            placeholder="Search for products, brands and more.."
-            className="h-full min-w-0 flex-1 bg-transparent text-[14px] text-[#17253d] outline-none placeholder:text-[#7d8796]"
-          />
-        </form>
-
-        <nav className="ml-auto flex shrink-0 items-center" aria-label="Account actions">
-          <Link
-            href="/wishlist"
-            className="relative grid size-10 cursor-pointer place-items-center text-[#17253d] transition-colors hover:text-[#ff5a1f] md:size-[44px]"
-            aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} items` : ""}`}
+          <form
+            role="search"
+            className="order-last mx-0 flex h-11 w-full basis-full items-center gap-2 rounded-full border border-[#e4e9f0] bg-white px-2.5 transition focus-within:border-[#ff5a1f]/60 focus-within:ring-4 focus-within:ring-[#ff5a1f]/10 md:order-none md:mx-auto md:h-[50px] md:w-full md:max-w-[560px] md:flex-1 md:basis-auto"
           >
-            <Heart className="size-[25px]" strokeWidth={1.7} />
-            {wishlistCount > 0 && (
-              <span className="absolute right-[3px] top-[3px] grid min-w-[18px] place-items-center rounded-full bg-[#ff5a1f] px-1 text-[10px] font-bold leading-[18px] text-white ring-2 ring-white">
-                {wishlistCount > 99 ? "99+" : wishlistCount}
-              </span>
-            )}
-          </Link>
-
-          <Link
-            href="/cart"
-            className="relative grid size-10 cursor-pointer place-items-center text-[#17253d] transition-colors hover:text-[#ff5a1f] md:size-[44px]"
-            aria-label={`Shopping cart${cartCount ? `, ${cartCount} items` : ""}`}
-          >
-            <ShoppingCart className="size-[27px]" strokeWidth={1.7} />
-            {cartCount > 0 && (
-              <span className="absolute right-[3px] top-[3px] grid min-w-[18px] place-items-center rounded-full bg-[#ff5a1f] px-1 text-[10px] font-bold leading-[18px] text-white ring-2 ring-white">
-                {cartCount > 99 ? "99+" : cartCount}
-              </span>
-            )}
-          </Link>
-
-          <button
-            type="button"
-            className="hidden size-[44px] cursor-pointer place-items-center border-r border-[#e3e6eb] text-[#17253d] transition-colors hover:text-[#ff5a1f] lg:grid"
-            aria-label="Notifications"
-          >
-            <Bell className="size-[25px]" strokeWidth={1.7} />
-          </button>
-
-          <button
-            type="button"
-            aria-label="Login or registration"
-            className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#dde2ea] bg-[#fafbfc] p-1 text-[#17253d] shadow-[0_4px_14px_rgba(23,37,61,0.05)] transition-colors hover:border-[#ff5a1f] hover:bg-[#f6f7f9] lg:ml-3 lg:h-[46px] lg:w-auto lg:justify-start lg:gap-2 lg:rounded-full lg:px-3"
-          >
-            <span className="grid size-[32px] place-items-center rounded-full bg-[#17253d] text-white">
-              <UserRound className="size-[19px]" strokeWidth={1.8} />
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#fff1eb] text-[#ff5a1f]">
+              <Search aria-hidden="true" className="size-[17px]" />
             </span>
-            <span className="hidden text-[14px] lg:block">
-              <span className="font-semibold hover:text-[#ff5a1f]">Login</span>
-              <span className="mx-1 text-[#98a0aa]">or</span>
-              <span className="hover:text-[#ff5a1f]">Registration</span>
-            </span>
-          </button>
-        </nav>
+            <input
+              type="search"
+              aria-label="Search products"
+              placeholder="Search products, brands and more"
+              className="h-full min-w-0 flex-1 bg-transparent text-[14px] text-[#17253d] outline-none placeholder:text-[#7d8796]"
+            />
+          </form>
+
+          <nav className="ml-auto flex shrink-0 items-center gap-1 md:gap-2" aria-label="Account actions">
+            <Link
+              href="/wishlist"
+              className="relative grid size-10 cursor-pointer place-items-center rounded-xl border border-transparent text-[#17253d] transition-colors hover:border-[#ff5a1f]/15 hover:bg-[#fff1eb] hover:text-[#ff5a1f] md:size-11"
+              aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} items` : ""}`}
+            >
+              <Heart className="size-[22px]" strokeWidth={1.8} />
+              {wishlistCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-[#ff5a1f] px-1 text-[10px] font-bold leading-[18px] text-white ring-2 ring-white">
+                  {wishlistCount > 99 ? "99+" : wishlistCount}
+                </span>
+              )}
+            </Link>
+
+            <Link
+              href="/cart"
+              className="relative grid size-10 cursor-pointer place-items-center rounded-xl border border-transparent text-[#17253d] transition-colors hover:border-[#ff5a1f]/15 hover:bg-[#fff1eb] hover:text-[#ff5a1f] md:size-11"
+              aria-label={`Shopping cart${cartCount ? `, ${cartCount} items` : ""}`}
+            >
+              <ShoppingCart className="size-[23px]" strokeWidth={1.8} />
+              {cartCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-[#ff5a1f] px-1 text-[10px] font-bold leading-[18px] text-white ring-2 ring-white">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
+            </Link>
+
+            <button
+              type="button"
+              className="hidden size-11 cursor-pointer place-items-center rounded-xl border border-transparent text-[#17253d] transition-colors hover:border-[#ff5a1f]/15 hover:bg-[#fff1eb] hover:text-[#ff5a1f] lg:grid"
+              aria-label="Notifications"
+            >
+              <Bell className="size-[22px]" strokeWidth={1.8} />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Login or registration"
+              className="ml-1 flex size-10 cursor-pointer items-center justify-center rounded-full bg-[#17253d] p-1 text-white transition-colors hover:bg-[#ff5a1f] lg:h-11 lg:w-auto lg:justify-start lg:gap-2 lg:px-4"
+            >
+              <span className="grid size-[30px] place-items-center rounded-full bg-white/15 text-white">
+                <UserRound className="size-[18px]" strokeWidth={1.8} />
+              </span>
+              <span className="hidden text-[13px] lg:block">
+                <span className="font-semibold">Login</span>
+                <span className="mx-1 text-white/60">or</span>
+                <span>Registration</span>
+              </span>
+            </button>
+          </nav>
+        </div>
       </div>
 
       <div className="bg-[#151d38]">

@@ -58,9 +58,9 @@ export default function CartPage() {
         ) : (
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
             <section aria-label="Cart items" className="space-y-3">
-              {cartItems.map(({ product, quantity, slug }) => (
+              {cartItems.map(({ product, quantity, slug, variants }) => (
                 <article
-                  key={slug}
+                  key={`${slug}:${JSON.stringify(variants)}`}
                   className="flex flex-col gap-4 rounded-2xl border border-[#e5e9ef] bg-white p-4 sm:flex-row sm:items-center sm:p-5"
                 >
                   <Link
@@ -87,6 +87,13 @@ export default function CartPage() {
                     >
                       {product.name}
                     </Link>
+                    {Object.entries(variants).length > 0 && (
+                      <p className="mt-1 text-xs text-[#64748b]">
+                        {Object.entries(variants)
+                          .map(([name, value]) => `${name}: ${value}`)
+                          .join(" · ")}
+                      </p>
+                    )}
                     <p
                       className={`mt-2 text-xs font-medium ${
                         product.inStock ? "text-[#15803d]" : "text-[#dc2626]"
@@ -102,7 +109,9 @@ export default function CartPage() {
                         type="button"
                         aria-label={`Decrease ${product.name} quantity`}
                         disabled={quantity <= 1 || !product.inStock}
-                        onClick={() => setCartQuantity(slug, quantity - 1)}
+                        onClick={() =>
+                          setCartQuantity(slug, quantity - 1, variants)
+                        }
                         className="grid size-9 place-items-center text-[#475569] transition-colors hover:text-[#ff5a1f] disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <Minus aria-hidden="true" className="size-4" />
@@ -117,7 +126,9 @@ export default function CartPage() {
                         type="button"
                         aria-label={`Increase ${product.name} quantity`}
                         disabled={quantity >= 99 || !product.inStock}
-                        onClick={() => setCartQuantity(slug, quantity + 1)}
+                        onClick={() =>
+                          setCartQuantity(slug, quantity + 1, variants)
+                        }
                         className="grid size-9 place-items-center text-[#475569] transition-colors hover:text-[#ff5a1f] disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <Plus aria-hidden="true" className="size-4" />
@@ -129,7 +140,7 @@ export default function CartPage() {
                       </p>
                       <button
                         type="button"
-                        onClick={() => removeFromCart(slug)}
+                        onClick={() => removeFromCart(slug, variants)}
                         aria-label={`Remove ${product.name} from cart`}
                         className="grid size-9 place-items-center rounded-lg text-[#64748b] transition-colors hover:bg-[#fff1eb] hover:text-[#dc2626]"
                       >

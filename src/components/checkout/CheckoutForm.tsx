@@ -8,10 +8,18 @@ import {
   CreditCard,
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { getProductSlug, type Product } from "@/data/products";
+import {
+  getProductSlug,
+  type Product,
+  type ProductVariantSelections,
+} from "@/data/products";
 
 type CheckoutFormProps = {
-  items: { product: Product; quantity: number }[];
+  items: {
+    product: Product;
+    quantity: number;
+    variants?: ProductVariantSelections;
+  }[];
   backHref: string;
   backLabel: string;
 };
@@ -363,34 +371,45 @@ export default function CheckoutForm({
             </h2>
 
             <div className="mt-4 space-y-2">
-              {items.map(({ product, quantity }) => (
-                <Link
-                  key={getProductSlug(product.name)}
-                  href={`/product/${getProductSlug(product.name)}`}
-                  className="flex gap-3 rounded-xl border border-[#edf0f4] p-3 transition-colors hover:border-[#ff5a1f]/50"
-                >
-                  <span className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-[#f7f8fa]">
-                    <Image
-                      src={product.image}
-                      alt={product.imageAlt}
-                      fill
-                      sizes="80px"
-                      className="object-contain p-2"
-                    />
-                  </span>
-                  <span className="min-w-0 self-center">
-                    <span className="line-clamp-2 block text-sm font-semibold leading-5 text-[#17253d]">
-                      {product.name}
+              {items.map(({ product, quantity, variants }) => {
+                const variantSummary = Object.entries(variants ?? {})
+                  .map(([name, value]) => `${name}: ${value}`)
+                  .join(" · ");
+
+                return (
+                  <Link
+                    key={`${getProductSlug(product.name)}:${JSON.stringify(variants ?? {})}`}
+                    href={`/product/${getProductSlug(product.name)}`}
+                    className="flex gap-3 rounded-xl border border-[#edf0f4] p-3 transition-colors hover:border-[#ff5a1f]/50"
+                  >
+                    <span className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-[#f7f8fa]">
+                      <Image
+                        src={product.image}
+                        alt={product.imageAlt}
+                        fill
+                        sizes="80px"
+                        className="object-contain p-2"
+                      />
                     </span>
-                    <span className="mt-1 block text-xs text-[#64748b]">
-                      {product.brand} · Qty {quantity}
+                    <span className="min-w-0 self-center">
+                      <span className="line-clamp-2 block text-sm font-semibold leading-5 text-[#17253d]">
+                        {product.name}
+                      </span>
+                      <span className="mt-1 block text-xs text-[#64748b]">
+                        {product.brand} · Qty {quantity}
+                      </span>
+                      {variantSummary && (
+                        <span className="mt-1 block text-xs text-[#64748b]">
+                          {variantSummary}
+                        </span>
+                      )}
+                      <span className="mt-1 block text-sm font-bold text-[#ff5a1f]">
+                        {formatPrice(product.price * quantity)}
+                      </span>
                     </span>
-                    <span className="mt-1 block text-sm font-bold text-[#ff5a1f]">
-                      {formatPrice(product.price * quantity)}
-                    </span>
-                  </span>
-                </Link>
-              ))}
+                  </Link>
+                );
+              })}
             </div>
 
             <dl className="mt-5 space-y-3 text-sm">

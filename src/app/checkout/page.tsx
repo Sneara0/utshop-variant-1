@@ -4,13 +4,18 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 import CartCheckout from "@/components/checkout/CartCheckout";
-import { getProductBySlug, getProductSlug } from "@/data/products";
+import {
+  getProductBySlug,
+  getProductSlug,
+  getProductVariantSelections,
+} from "@/data/products";
 
 type CheckoutPageProps = {
   searchParams: Promise<{
     product?: string | string[];
     quantity?: string | string[];
     cart?: string | string[];
+    variants?: string | string[];
   }>;
 };
 
@@ -55,6 +60,7 @@ async function CheckoutPageContent({ searchParams }: CheckoutPageProps) {
     product: productParam,
     quantity: quantityParam,
     cart: cartParam,
+    variants: variantsParam,
   } = await searchParams;
 
   if (cartParam === "1") {
@@ -74,6 +80,47 @@ async function CheckoutPageContent({ searchParams }: CheckoutPageProps) {
 
   const product = getProductBySlug(productParam);
   if (!product) notFound();
+
+  let requestedVariants: unknown;
+  if (variantsParam !== undefined) {
+    if (typeof variantsParam !== "string") {
+      return (
+        <CheckoutNotice
+          title="Invalid product options"
+          description="Please return to the product and choose valid options."
+          href={`/product/${getProductSlug(product.name)}`}
+          linkLabel="Return to product"
+        />
+      );
+    }
+
+    try {
+      requestedVariants = JSON.parse(variantsParam);
+    } catch {
+      return (
+        <CheckoutNotice
+          title="Invalid product options"
+          description="Please return to the product and choose valid options."
+          href={`/product/${getProductSlug(product.name)}`}
+          linkLabel="Return to product"
+        />
+      );
+    }
+  }
+  const variantSelections = getProductVariantSelections(
+    product,
+    requestedVariants,
+  );
+  if (!variantSelections) {
+    return (
+      <CheckoutNotice
+        title="Invalid product options"
+        description="Please return to the product and choose valid options."
+        href={`/product/${getProductSlug(product.name)}`}
+        linkLabel="Return to product"
+      />
+    );
+  }
 
   if (
     (quantityParam !== undefined && typeof quantityParam !== "string") ||
@@ -108,6 +155,7 @@ async function CheckoutPageContent({ searchParams }: CheckoutPageProps) {
         {
           product,
           quantity: quantityParam === undefined ? 1 : Number(quantityParam),
+          variants: variantSelections,
         },
       ]}
       backHref={`/product/${getProductSlug(product.name)}`}

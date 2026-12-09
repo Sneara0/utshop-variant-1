@@ -2,21 +2,30 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, ShoppingCart } from "lucide-react";
+import { Eye, Heart, ShoppingCart } from "lucide-react";
+import { useState } from "react";
 import { getProductSlug, type Product } from "@/data/products";
 import { useStore } from "@/components/store/StoreProvider";
+import ProductQuickView from "@/components/products/ProductQuickView";
 
 export default function ProductCard({
   product,
   compact = false,
+  flat = false,
   demoDiscountPercent,
 }: {
   product: Product;
   compact?: boolean;
+  flat?: boolean;
   demoDiscountPercent?: number;
 }) {
+  const [quickViewOpen, setQuickViewOpen] = useState(false);
   const slug = getProductSlug(product.name);
   const productHref = `/product/${slug}`;
+  const offerPrice =
+    demoDiscountPercent === undefined
+      ? undefined
+      : Math.round(product.price * (1 - demoDiscountPercent / 100));
   const {
     cartItems,
     wishlistItems,
@@ -31,7 +40,9 @@ export default function ProductCard({
 
   return (
     <article
-      className={`group border border-[#e5e9ef] bg-white transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#ff5a1f]/40 hover:shadow-lg ${
+      className={`group border border-[#e5e9ef] bg-white transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#ff5a1f]/40 ${
+        flat ? "" : "hover:shadow-lg"
+      } ${
         compact ? "rounded-xl p-2" : "rounded-2xl p-3"
       }`}
     >
@@ -60,7 +71,11 @@ export default function ProductCard({
           />
         </Link>
         {demoDiscountPercent !== undefined && (
-          <span className="absolute left-2 top-2 rounded-full bg-[#ff5a1f] px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
+          <span
+            className={`absolute left-2 top-2 rounded-full bg-[#ff5a1f] px-2.5 py-1 text-[10px] font-bold text-white ${
+              flat ? "" : "shadow-sm"
+            }`}
+          >
             {demoDiscountPercent}% OFF
           </span>
         )}
@@ -73,7 +88,9 @@ export default function ProductCard({
               : `Add ${product.name} to wishlist`
           }
           aria-pressed={isWishlisted}
-          className="absolute right-2 top-2 grid size-9 place-items-center rounded-full bg-white/95 text-[#17253d] shadow-sm transition-colors hover:text-[#ff5a1f]"
+          className={`absolute right-2 top-2 grid size-9 place-items-center rounded-full bg-white/95 text-[#17253d] transition-colors hover:text-[#ff5a1f] max-sm:right-1.5 max-sm:top-1.5 max-sm:size-7 ${
+            flat ? "" : "shadow-sm"
+          }`}
         >
           <Heart
             className={`size-[18px] ${
@@ -95,9 +112,21 @@ export default function ProductCard({
                 : `Add ${product.name} to cart`
           }
           aria-pressed={isInCart}
-          className="absolute right-2 top-[3.25rem] grid size-9 place-items-center rounded-full bg-white/95 text-[#ff5a1f] shadow-sm transition-colors hover:bg-[#ff5a1f] hover:text-white disabled:cursor-not-allowed disabled:text-[#9ca3af]"
+          className={`absolute right-2 top-[3.25rem] grid size-9 place-items-center rounded-full bg-white/95 text-[#ff5a1f] transition-colors hover:bg-[#ff5a1f] hover:text-white disabled:cursor-not-allowed disabled:text-[#9ca3af] max-sm:right-1.5 max-sm:top-10 max-sm:size-7 ${
+            flat ? "" : "shadow-sm"
+          }`}
         >
           <ShoppingCart aria-hidden="true" className="size-[18px]" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setQuickViewOpen(true)}
+          aria-label={`Quick view ${product.name}`}
+          className={`absolute bottom-2 left-2 grid size-9 place-items-center rounded-full bg-white/95 text-[#17253d] transition-colors hover:bg-[#ff5a1f] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5a1f] max-sm:bottom-1.5 max-sm:left-1.5 max-sm:size-7 ${
+            flat ? "" : "shadow-sm"
+          }`}
+        >
+          <Eye aria-hidden="true" className="size-[18px]" />
         </button>
       </div>
       <p
@@ -116,9 +145,22 @@ export default function ProductCard({
           {product.name}
         </Link>
       </h3>
-      <p className="mt-2 text-[15px] font-bold text-[#17253d]">
-        ৳{product.price.toLocaleString("en-US")}
-      </p>
+      {offerPrice === undefined ? (
+        <p className="mt-2 text-[15px] font-bold text-[#17253d]">
+          ৳{product.price.toLocaleString("en-US")}
+        </p>
+      ) : (
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
+          <span className="sr-only">Was </span>
+          <del className="text-[11px] font-medium text-[#94a3b8]">
+            ৳{product.price.toLocaleString("en-US")}
+          </del>
+          <span className="sr-only">Offer price </span>
+          <span className="text-[15px] font-bold text-[#ff5a1f]">
+            ৳{offerPrice.toLocaleString("en-US")}
+          </span>
+        </p>
+      )}
       <p
         className={`mt-2 flex items-center gap-1.5 text-[11px] font-medium ${
           product.inStock ? "text-[#15803d]" : "text-[#dc2626]"
@@ -161,6 +203,12 @@ export default function ProductCard({
             ? "Added to cart"
             : "Add to cart"}
       </button>
+      {quickViewOpen && (
+        <ProductQuickView
+          product={product}
+          onClose={() => setQuickViewOpen(false)}
+        />
+      )}
     </article>
   );
 }

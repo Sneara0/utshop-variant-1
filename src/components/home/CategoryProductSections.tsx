@@ -37,21 +37,10 @@ export default function CategoryProductSections() {
               Browse selected products for work, home, and everyday tech.
             </p>
           </div>
-          <Link
-            href="/products"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-[#ff5a1f] transition-colors hover:text-[#e64a1b]"
-          >
-            View all products
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 transition-transform group-hover:translate-x-1"
-            />
-          </Link>
         </div>
 
         <div className="space-y-5">
           {homeCategories.map((category, index) => {
-            const CategoryIcon = category.icon;
             const categoryProducts = products.filter(
               (product) => product.department === category.label,
             );
@@ -68,28 +57,19 @@ export default function CategoryProductSections() {
               <section
                 key={category.label}
                 aria-labelledby={`home-category-title-${index}`}
-                className="rounded-2xl border border-[#e5e9ef] bg-white p-4 shadow-sm sm:p-6"
+                className="p-4 sm:p-6"
               >
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#fff1eb] text-[#ff5a1f]">
-                      <CategoryIcon
-                        aria-hidden="true"
-                        className="size-5"
-                        strokeWidth={1.8}
-                      />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#94a3b8]">
-                        Shop by department
-                      </p>
-                      <h3
-                        id={`home-category-title-${index}`}
-                        className="mt-1 text-[18px] font-bold leading-6 text-[#17253d] sm:text-[20px]"
-                      >
-                        {category.label}
-                      </h3>
-                    </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#94a3b8]">
+                      Shop by department
+                    </p>
+                    <h3
+                      id={`home-category-title-${index}`}
+                      className="mt-1 text-[18px] font-bold leading-6 text-[#17253d] sm:text-[20px]"
+                    >
+                      {category.label}
+                    </h3>
                   </div>
                   <Link
                     href="/products"
@@ -109,6 +89,7 @@ export default function CategoryProductSections() {
                       key={product.name}
                       product={product}
                       compact
+                      flat
                     />
                   ))}
                 </div>

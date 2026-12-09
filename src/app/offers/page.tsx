@@ -1,4 +1,4 @@
-import ProductCard from "@/components/products/ProductCard";
+import OffersCatalog from "@/app/offers/OffersCatalog";
 import { products } from "@/data/products";
 
 const offerPicks = products.filter(
@@ -18,6 +18,17 @@ const demoDiscountPercentages: Record<string, number> = {
 };
 
 export default function OffersPage() {
+  const offers = offerPicks.map((product) => {
+    const discountPercent = demoDiscountPercentages[product.name];
+    if (discountPercent === undefined) {
+      throw new Error(
+        `Missing demo discount percentage for ${product.name}`,
+      );
+    }
+
+    return { product, discountPercent };
+  });
+
   return (
     <main className="flex-1 bg-[#f7f8fa]">
       <div className="mx-auto max-w-[1320px] px-6 py-8 sm:py-10 lg:px-8">
@@ -41,30 +52,9 @@ export default function OffersPage() {
                 In-stock products with sample prices up to ৳10,000.
               </p>
             </div>
-            <p className="text-xs font-medium text-[#64748b]">
-              Sample prices & offer percentages · No live discounts
-            </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-            {offerPicks.map((product) => {
-              const discountPercent = demoDiscountPercentages[product.name];
-              if (discountPercent === undefined) {
-                throw new Error(
-                  `Missing demo discount percentage for ${product.name}`,
-                );
-              }
-
-              return (
-                <ProductCard
-                  key={product.name}
-                  product={product}
-                  compact
-                  demoDiscountPercent={discountPercent}
-                />
-              );
-            })}
-          </div>
+          <OffersCatalog offers={offers} />
         </section>
       </div>
     </main>

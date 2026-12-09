@@ -17,7 +17,7 @@ import {
 const quickLinks = [
   { label: "My Account", href: "/#top", icon: UserRound },
   { label: "Blog", href: "/#shop-by-category", icon: FileText },
-  { label: "Track Order", href: "/#top", icon: Package },
+  { label: "Track Order", href: "/track-order", icon: Package },
   { label: "Offers", href: "/offers", icon: Tag },
   { label: "About Us", href: "/#top", icon: CircleHelp },
 ];

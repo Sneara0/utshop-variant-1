@@ -9,9 +9,16 @@ export type Product = {
   imageAlt: string;
   description: string;
   features: string[];
+  variants?: { name: string; options: string[] }[];
   specifications?: { label: string; value: string }[];
   gallery?: string[];
 };
+
+export type ProductVariantSelections = Record<string, string>;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
 export const products: Product[] = [
   {
@@ -31,6 +38,7 @@ export const products: Product[] = [
       "USB-A and USB-C connections",
       "Inline volume and mute controls",
     ],
+    variants: [{ name: "Connection", options: ["USB-A", "USB-C"] }],
     specifications: [
       { label: "Type", value: "Wired on-ear headset" },
       { label: "Microphone", value: "Noise-cancelling microphone" },
@@ -480,4 +488,31 @@ export function getProductSlug(name: string) {
 
 export function getProductBySlug(slug: string) {
   return products.find((product) => getProductSlug(product.name) === slug);
+}
+
+export function getProductVariantSelections(
+  product: Product,
+  selections?: unknown,
+): ProductVariantSelections | null {
+  const variants = product.variants ?? [];
+  if (selections === undefined) {
+    return Object.fromEntries(
+      variants.map((variant) => [variant.name, variant.options[0]]),
+    );
+  }
+  if (!isRecord(selections)) return null;
+
+  const requested = selections;
+  if (Object.keys(requested).length !== variants.length) return null;
+
+  const selected: ProductVariantSelections = {};
+  for (const variant of variants) {
+    const value = requested[variant.name];
+    if (typeof value !== "string" || !variant.options.includes(value)) {
+      return null;
+    }
+    selected[variant.name] = value;
+  }
+
+  return selected;
 }

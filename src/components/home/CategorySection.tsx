@@ -29,17 +29,24 @@ export default function CategorySection() {
   const carouselRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     let direction: -1 | 1 = 1;
     const intervalId = window.setInterval(() => {
       const carousel = carouselRef.current;
       const section = carousel?.closest("section");
+      const activeElement = document.activeElement;
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const isKeyboardFocused =
+        activeElement instanceof HTMLElement &&
+        section?.contains(activeElement) &&
+        activeElement.matches(":focus-visible");
       if (
         !carousel ||
         !section ||
-        section.matches(":hover") ||
-        section.contains(document.activeElement) ||
+        (window.matchMedia("(hover: hover)").matches &&
+          section.matches(":hover")) ||
+        isKeyboardFocused ||
         document.visibilityState !== "visible"
       ) {
         return;
@@ -56,8 +63,11 @@ export default function CategorySection() {
         0,
         Math.min(maxScroll, carousel.scrollLeft + direction * scrollStep),
       );
-      carousel.scrollTo({ left: nextScroll, behavior: "smooth" });
-    }, 2500);
+      carousel.scrollTo({
+        left: nextScroll,
+        behavior: prefersReducedMotion ? "instant" : "smooth",
+      });
+    }, 5000);
 
     return () => window.clearInterval(intervalId);
   }, []);
@@ -79,7 +89,13 @@ export default function CategorySection() {
       nextScroll = 0;
     }
 
-    carousel.scrollTo({ left: nextScroll, behavior: "smooth" });
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    carousel.scrollTo({
+      left: nextScroll,
+      behavior: prefersReducedMotion ? "instant" : "smooth",
+    });
   };
 
   return (

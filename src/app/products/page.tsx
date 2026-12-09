@@ -1,5 +1,4 @@
 import ProductsCatalog from "@/components/products/ProductsCatalog";
-import { products } from "@/data/products";
 
 export default function ProductsPage() {
   return (
@@ -18,9 +17,6 @@ export default function ProductsPage() {
           >
             All Products
           </h1>
-          <p className="text-sm text-[#64748b]">
-            {products.length} products · Sample prices for display only
-          </p>
         </div>
 
         <ProductsCatalog />

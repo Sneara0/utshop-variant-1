@@ -7,6 +7,7 @@ import GsapProvider from "@/components/shared/GsapProvider";
 import SmoothScrollProvider from "@/components/shared/SmoothScrollProvider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { StoreProvider } from "@/components/store/StoreProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,30 +36,32 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <GsapProvider>
           <SmoothScrollProvider>
-            <Header
-              brand={
-                <Link href="/" className="flex shrink-0 items-center gap-1.5" aria-label="UTShop home">
-                  <Image
-                    src="/logo/icon-512x512.png"
-                    alt=""
-                    width={30}
-                    height={30}
-                    priority
-                    className="size-[30px] object-contain"
-                  />
-                  <Image
-                    src="/logo/name (1).png"
-                    alt="UTShop"
-                    width={156}
-                    height={52}
-                    priority
-                    className="h-[34px] w-auto object-contain"
-                  />
-                </Link>
-              }
-            />
-            {children}
-            <Footer />
+            <StoreProvider>
+              <Header
+                brand={
+                  <Link href="/" className="flex shrink-0 items-center gap-1.5" aria-label="UTShop home">
+                    <Image
+                      src="/logo/icon-512x512.png"
+                      alt=""
+                      width={30}
+                      height={30}
+                      priority
+                      className="size-[30px] object-contain"
+                    />
+                    <Image
+                      src="/logo/name (1).png"
+                      alt="UTShop"
+                      width={156}
+                      height={52}
+                      priority
+                      className="h-[34px] w-auto object-contain"
+                    />
+                  </Link>
+                }
+              />
+              {children}
+              <Footer />
+            </StoreProvider>
           </SmoothScrollProvider>
         </GsapProvider>
       </body>

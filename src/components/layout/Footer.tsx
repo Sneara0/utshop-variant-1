@@ -5,7 +5,6 @@ import {
   ExternalLink,
   FileText,
   Mail,
-  MessageCircle,
   Package,
   Phone,
   Play,
@@ -258,11 +257,20 @@ export default function Footer() {
       </div>
 
       <a
-        href="mailto:info@utechinfusion.com"
-        aria-label="Chat with UTShop support"
-        className="fixed bottom-6 right-6 z-50 grid size-[60px] place-items-center rounded-full bg-[#ff5a1f] text-white shadow-[0_0_0_10px_rgba(255,90,31,0.28)] transition-transform hover:scale-105"
+        href="https://wa.me/8801329654996"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with UTShop on WhatsApp"
+        className="fixed bottom-6 right-6 z-50 grid size-[60px] place-items-center rounded-full bg-[#25D366] text-white shadow-[0_0_0_10px_rgba(37,211,102,0.28)] transition-transform hover:scale-105"
       >
-        <MessageCircle className="size-7" strokeWidth={2.2} />
+        <svg
+          aria-hidden="true"
+          className="size-8"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.149-.174.198-.298.298-.497.1-.198.05-.372-.025-.521-.074-.149-.669-1.612-.916-2.207-.242-.58-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.793.372s-1.04 1.016-1.04 2.479 1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.711.226 1.358.194 1.87.118.571-.085 1.758-.718 2.006-1.412.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.82 9.82 0 0 1-1.51-5.26c.002-5.45 4.437-9.884 9.888-9.884 2.64.001 5.122 1.03 6.99 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.438 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.893c0 2.096.547 4.142 1.588 5.946L0 24l6.335-1.662a11.933 11.933 0 0 0 5.708 1.454h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.475-8.411z" />
+        </svg>
       </a>
     </footer>
   );

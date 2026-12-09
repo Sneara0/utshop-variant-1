@@ -5,6 +5,8 @@ import CategoryProductSections from "@/components/home/CategoryProductSections";
 import NewArrivals from "@/components/home/NewArrivals";
 import PopularProducts from "@/components/home/PopularProducts";
 import InbertecBanner from "@/components/home/InbertecBanner";
+import AuthorizedBrands from "@/components/home/AuthorizedBrands";
+import PaymentChannels from "@/components/home/PaymentChannels";
 
 export default function Home() {
   return (
@@ -16,6 +18,8 @@ export default function Home() {
       <NewArrivals />
       <PopularProducts />
       <InbertecBanner />
+      <AuthorizedBrands />
+      <PaymentChannels />
     </main>
   );
 }

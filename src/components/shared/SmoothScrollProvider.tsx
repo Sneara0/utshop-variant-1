@@ -97,13 +97,14 @@ export default function SmoothScrollProvider({
       options={{
         autoRaf: false,
         duration: 1.4,
-        lerp: 0.06,
+        lerp: 0.1,
         smoothWheel: true,
         syncTouch: true,
-        syncTouchLerp: 0.06,
+        syncTouchLerp: 0.075,
         touchInertiaExponent: 1.6,
         touchMultiplier: 1.5,
-        wheelMultiplier: 0.9,
+        wheelMultiplier: 1,
+        allowNestedScroll: "smooth",
         easing: SMOOTH_EASING,
       }}
     >

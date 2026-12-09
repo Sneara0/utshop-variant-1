@@ -42,6 +42,7 @@ export default function ProductsCatalog() {
   const [draftFilters, setDraftFilters] = useState<Filters>(createDefaultFilters);
   const [appliedFilters, setAppliedFilters] =
     useState<Filters>(createDefaultFilters);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [brandOpen, setBrandOpen] = useState(false);
   const [ratingOpen, setRatingOpen] = useState(false);
 
@@ -83,19 +84,41 @@ export default function ProductsCatalog() {
     <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-start">
       <aside
         aria-labelledby="product-filters-title"
-        className="w-full shrink-0 rounded-2xl border border-[#e5e9ef] bg-white p-5 shadow-sm lg:sticky lg:top-[154px] lg:w-[250px] lg:max-h-[calc(100vh-170px)] lg:overflow-y-auto"
+        className="w-full shrink-0 rounded-2xl border border-[#e5e9ef] bg-white p-4 shadow-sm lg:sticky lg:top-[154px] lg:max-h-[calc(100vh-170px)] lg:w-[250px] lg:overflow-y-auto lg:p-5"
       >
-        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#ff5a1f]">
-          Refine your search
-        </p>
-        <h2
-          id="product-filters-title"
-          className="mt-2 text-lg font-bold text-[#17253d]"
-        >
-          Product filters
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="hidden text-[10px] font-bold uppercase tracking-[0.14em] text-[#ff5a1f] lg:block">
+              Refine your search
+            </p>
+            <h2
+              id="product-filters-title"
+              className="text-base font-bold text-[#17253d] lg:mt-2 lg:text-lg"
+            >
+              Product filters
+            </h2>
+          </div>
+          <button
+            type="button"
+            aria-expanded={filtersOpen}
+            aria-controls="product-filters-options"
+            onClick={() => setFiltersOpen((open) => !open)}
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#e5e9ef] px-3 text-xs font-semibold text-[#17253d] lg:hidden"
+          >
+            {filtersOpen ? "Hide filters" : "Filters"}
+            {filtersOpen ? (
+              <Minus aria-hidden="true" className="size-4 text-[#ff5a1f]" />
+            ) : (
+              <Plus aria-hidden="true" className="size-4 text-[#ff5a1f]" />
+            )}
+          </button>
+        </div>
 
-        <fieldset className="mt-4 border-t border-[#e5e9ef] pt-3">
+        <div
+          id="product-filters-options"
+          className={`${filtersOpen ? "block" : "hidden"} mt-4 lg:block`}
+        >
+        <fieldset className="border-t border-[#e5e9ef] pt-3">
           <legend className="mb-2 text-sm font-bold text-[#17253d]">
             Category
           </legend>
@@ -279,6 +302,7 @@ export default function ProductsCatalog() {
           >
             Reset
           </button>
+        </div>
         </div>
       </aside>
 

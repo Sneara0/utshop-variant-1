@@ -15,10 +15,12 @@ import {
   Truck,
 } from "lucide-react";
 import { categories } from "@/data/categories";
+import { useStore } from "@/components/store/StoreProvider";
 
 export default function Header({ brand }: { brand: React.ReactNode }) {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("Gadget & Entertainment");
+  const { cartCount, wishlistCount } = useStore();
 
   const selectedCategory = categories.find(
     (category) => category.label === activeCategory,
@@ -26,12 +28,12 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
 
   return (
     <header id="top" className="sticky top-0 z-[100] w-full bg-white text-[#17253d]">
-      <div className="mx-auto flex h-[86px] max-w-[1320px] items-center gap-4 px-6 lg:px-8">
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 md:h-[86px] md:flex-nowrap md:gap-4 md:px-6 md:py-0 lg:px-8">
         {brand}
 
         <form
           role="search"
-          className="mx-auto flex h-[46px] w-full max-w-[520px] items-center rounded-[7px] border border-[#d4dae4] bg-white px-3.5"
+          className="order-last mx-0 flex h-10 w-full basis-full items-center rounded-[7px] border border-[#d4dae4] bg-white px-3.5 md:order-none md:mx-auto md:h-[46px] md:w-full md:max-w-[520px] md:flex-1 md:basis-auto"
         >
           <Search className="mr-2.5 size-[19px] shrink-0 text-[#64748b]" />
           <input
@@ -42,29 +44,36 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
           />
         </form>
 
-        <nav className="flex shrink-0 items-center" aria-label="Account actions">
-          <button
-            type="button"
-            className="grid size-[44px] cursor-pointer place-items-center text-[#17253d] transition-colors hover:text-[#ff5a1f]"
-            aria-label="Wishlist"
+        <nav className="ml-auto flex shrink-0 items-center" aria-label="Account actions">
+          <Link
+            href="/wishlist"
+            className="relative grid size-10 cursor-pointer place-items-center text-[#17253d] transition-colors hover:text-[#ff5a1f] md:size-[44px]"
+            aria-label={`Wishlist${wishlistCount ? `, ${wishlistCount} items` : ""}`}
           >
             <Heart className="size-[25px]" strokeWidth={1.7} />
-          </button>
+            {wishlistCount > 0 && (
+              <span className="absolute right-[3px] top-[3px] grid min-w-[18px] place-items-center rounded-full bg-[#ff5a1f] px-1 text-[10px] font-bold leading-[18px] text-white ring-2 ring-white">
+                {wishlistCount > 99 ? "99+" : wishlistCount}
+              </span>
+            )}
+          </Link>
 
-          <button
-            type="button"
-            className="relative grid size-[44px] cursor-pointer place-items-center text-[#17253d] transition-colors hover:text-[#ff5a1f]"
-            aria-label="Shopping cart"
+          <Link
+            href="/cart"
+            className="relative grid size-10 cursor-pointer place-items-center text-[#17253d] transition-colors hover:text-[#ff5a1f] md:size-[44px]"
+            aria-label={`Shopping cart${cartCount ? `, ${cartCount} items` : ""}`}
           >
             <ShoppingCart className="size-[27px]" strokeWidth={1.7} />
-            <span className="absolute right-[3px] top-[3px] grid size-[18px] place-items-center rounded-full bg-[#ff5a1f] text-[11px] font-bold text-white ring-2 ring-white">
-              1
-            </span>
-          </button>
+            {cartCount > 0 && (
+              <span className="absolute right-[3px] top-[3px] grid min-w-[18px] place-items-center rounded-full bg-[#ff5a1f] px-1 text-[10px] font-bold leading-[18px] text-white ring-2 ring-white">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            )}
+          </Link>
 
           <button
             type="button"
-            className="grid size-[44px] cursor-pointer place-items-center border-r border-[#e3e6eb] text-[#17253d] transition-colors hover:text-[#ff5a1f]"
+            className="hidden size-[44px] cursor-pointer place-items-center border-r border-[#e3e6eb] text-[#17253d] transition-colors hover:text-[#ff5a1f] lg:grid"
             aria-label="Notifications"
           >
             <Bell className="size-[25px]" strokeWidth={1.7} />
@@ -72,12 +81,13 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
 
           <button
             type="button"
-            className="ml-3 flex h-[46px] cursor-pointer items-center gap-2 rounded-full border border-[#dde2ea] bg-[#fafbfc] px-3 text-[#17253d] shadow-[0_4px_14px_rgba(23,37,61,0.05)] transition-colors hover:border-[#ff5a1f] hover:bg-[#f6f7f9]"
+            aria-label="Login or registration"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#dde2ea] bg-[#fafbfc] p-1 text-[#17253d] shadow-[0_4px_14px_rgba(23,37,61,0.05)] transition-colors hover:border-[#ff5a1f] hover:bg-[#f6f7f9] lg:ml-3 lg:h-[46px] lg:w-auto lg:justify-start lg:gap-2 lg:rounded-full lg:px-3"
           >
             <span className="grid size-[32px] place-items-center rounded-full bg-[#17253d] text-white">
               <UserRound className="size-[19px]" strokeWidth={1.8} />
             </span>
-            <span className="text-[14px]">
+            <span className="hidden text-[14px] lg:block">
               <span className="font-semibold hover:text-[#ff5a1f]">Login</span>
               <span className="mx-1 text-[#98a0aa]">or</span>
               <span className="hover:text-[#ff5a1f]">Registration</span>
@@ -87,43 +97,66 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
       </div>
 
       <div className="bg-[#151d38]">
-        <div className="relative mx-auto flex h-[52px] max-w-[1320px] items-center px-6 lg:px-8">
-        <button
-          type="button"
-          onClick={() => setCategoriesOpen((open) => !open)}
-          aria-expanded={categoriesOpen}
-          className="ml-auto flex h-[52px] items-center gap-3 rounded-t-[6px] bg-[#17253d] px-5 text-[14px] font-bold text-white transition-colors hover:bg-[#ff5a1f]"
+        <div
+          className="relative mx-auto max-w-[1320px]"
+          onMouseLeave={() => {
+            if (window.matchMedia("(hover: hover)").matches) {
+              setCategoriesOpen(false);
+            }
+          }}
         >
-          <Menu className="size-[20px]" strokeWidth={2} />
-          All Categories
-        </button>
+          <div className="scrollbar-hidden flex h-12 items-center gap-0 overflow-x-auto px-3 md:h-[52px] md:overflow-visible md:px-6 lg:px-8">
+            <button
+              type="button"
+              onMouseEnter={() => {
+                if (window.matchMedia("(hover: hover)").matches) {
+                  setCategoriesOpen(true);
+                }
+              }}
+              onClick={(event) => {
+                if (
+                  event.detail > 0 &&
+                  window.matchMedia("(hover: hover)").matches
+                ) {
+                  setCategoriesOpen(true);
+                } else {
+                  setCategoriesOpen((open) => !open);
+                }
+              }}
+              aria-expanded={categoriesOpen}
+              className="flex h-12 shrink-0 items-center gap-1 rounded-t-[6px] bg-[#17253d] px-2 text-[11px] font-bold whitespace-nowrap text-white transition-colors hover:bg-[#ff5a1f] md:ml-auto md:h-[52px] md:gap-3 md:px-5 md:text-[14px]"
+            >
+              <Menu className="size-4 md:size-[20px]" strokeWidth={2} />
+              All Categories
+            </button>
 
-        <Link
-          href="/products"
-          className="flex h-[52px] items-center gap-2 px-4 text-[14px] font-medium text-white transition-colors hover:text-[#ff5a1f]"
-        >
-          <Package className="size-[20px]" strokeWidth={1.8} />
-          <span>Shop</span>
-        </Link>
+            <Link
+              href="/products"
+              className="flex h-12 shrink-0 items-center gap-0 px-2 text-[11px] font-medium whitespace-nowrap text-white transition-colors hover:text-[#ff5a1f] md:h-[52px] md:gap-2 md:px-4 md:text-[14px]"
+            >
+              <Package className="hidden size-[20px] md:block" strokeWidth={1.8} />
+              <span>Shop</span>
+            </Link>
 
-        <Link
-          href="/track-order"
-          className="flex h-[52px] items-center gap-2 px-4 text-[14px] font-medium text-white transition-colors hover:text-[#ff5a1f]"
-        >
-          <Truck className="size-[20px]" strokeWidth={1.8} />
-          <span>Track Order</span>
-        </Link>
+            <Link
+              href="/track-order"
+              className="flex h-12 shrink-0 items-center gap-0 px-2 text-[11px] font-medium whitespace-nowrap text-white transition-colors hover:text-[#ff5a1f] md:h-[52px] md:gap-2 md:px-4 md:text-[14px]"
+            >
+              <Truck className="hidden size-[20px] md:block" strokeWidth={1.8} />
+              <span>Track Order</span>
+            </Link>
 
-        <Link
-          href="/offers"
-          className="flex h-[52px] items-center gap-2 px-4 text-[14px] font-medium text-white transition-colors hover:text-[#ff5a1f]"
-        >
-          <Tag className="size-[20px]" strokeWidth={1.8} />
-          <span>Offers</span>
-        </Link>
+            <Link
+              href="/offers"
+              className="flex h-12 shrink-0 items-center gap-0 px-2 text-[11px] font-medium whitespace-nowrap text-white transition-colors hover:text-[#ff5a1f] md:h-[52px] md:gap-2 md:px-4 md:text-[14px]"
+            >
+              <Tag className="hidden size-[20px] md:block" strokeWidth={1.8} />
+              <span>Offers</span>
+            </Link>
+          </div>
 
         {categoriesOpen && (
-          <div className="absolute right-6 top-[52px] z-50 w-[600px] rounded-b-[6px] bg-white shadow-[0_14px_30px_rgba(15,23,42,0.18)] lg:right-8 max-md:w-[calc(100vw-3rem)]">
+          <div className="absolute left-3 right-3 top-12 z-50 w-auto rounded-b-[6px] bg-white shadow-[0_14px_30px_rgba(15,23,42,0.18)] md:left-auto md:right-6 md:top-[52px] md:w-[600px] lg:right-8">
             <div className="relative flex w-[300px] max-md:w-full max-md:flex">
               <div className="w-[300px] max-md:w-1/2">
                 <div className="max-h-[min(70vh,420px)] overflow-y-auto">

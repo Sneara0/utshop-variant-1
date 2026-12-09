@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import Link from "next/link";
 import { Heart, ShoppingCart } from "lucide-react";
-import type { Product } from "@/data/products";
+import { getProductSlug, type Product } from "@/data/products";
+import { useStore } from "@/components/store/StoreProvider";
 
 export default function ProductCard({
   product,
@@ -14,8 +15,19 @@ export default function ProductCard({
   compact?: boolean;
   demoDiscountPercent?: number;
 }) {
-  const [isWishlisted, setIsWishlisted] = useState(false);
-  const [isInCart, setIsInCart] = useState(false);
+  const slug = getProductSlug(product.name);
+  const productHref = `/product/${slug}`;
+  const {
+    cartItems,
+    wishlistItems,
+    addToCart,
+    removeFromCart,
+    toggleWishlist,
+  } = useStore();
+  const isWishlisted = wishlistItems.some(
+    (item) => getProductSlug(item.name) === slug,
+  );
+  const isInCart = cartItems.some((item) => item.slug === slug);
 
   return (
     <article
@@ -28,19 +40,25 @@ export default function ProductCard({
           compact ? "rounded-lg" : "rounded-xl"
         }`}
       >
-        <Image
-          src={product.image}
-          alt={product.imageAlt}
-          fill
-          sizes={
-            compact
-              ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-              : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          }
-          className={`object-contain transition-transform duration-500 group-hover:scale-105 ${
-            compact ? "p-2" : "p-3"
-          }`}
-        />
+        <Link
+          href={productHref}
+          aria-label={`View ${product.name} details`}
+          className="absolute inset-0"
+        >
+          <Image
+            src={product.image}
+            alt={product.imageAlt}
+            fill
+            sizes={
+              compact
+                ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            }
+            className={`object-contain transition-transform duration-500 group-hover:scale-105 ${
+              compact ? "p-2" : "p-3"
+            }`}
+          />
+        </Link>
         {demoDiscountPercent !== undefined && (
           <span className="absolute left-2 top-2 rounded-full bg-[#ff5a1f] px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
             {demoDiscountPercent}% OFF
@@ -48,7 +66,7 @@ export default function ProductCard({
         )}
         <button
           type="button"
-          onClick={() => setIsWishlisted((value) => !value)}
+          onClick={() => toggleWishlist(slug)}
           aria-label={
             isWishlisted
               ? `Remove ${product.name} from wishlist`
@@ -65,8 +83,10 @@ export default function ProductCard({
         </button>
         <button
           type="button"
-          onClick={() => setIsInCart((value) => !value)}
-          disabled={!product.inStock}
+          onClick={() =>
+            isInCart ? removeFromCart(slug) : addToCart(slug)
+          }
+          disabled={!product.inStock && !isInCart}
           aria-label={
             !product.inStock
               ? `${product.name} is out of stock`
@@ -92,7 +112,9 @@ export default function ProductCard({
           compact ? "min-h-10 text-[13px]" : "min-h-12 text-[15px] leading-6"
         }`}
       >
-        {product.name}
+        <Link href={productHref} className="transition-colors hover:text-[#ff5a1f]">
+          {product.name}
+        </Link>
       </h3>
       <p className="mt-2 text-[15px] font-bold text-[#17253d]">
         ৳{product.price.toLocaleString("en-US")}
@@ -112,8 +134,10 @@ export default function ProductCard({
       </p>
       <button
         type="button"
-        onClick={() => setIsInCart((value) => !value)}
-        disabled={!product.inStock}
+        onClick={() =>
+          isInCart ? removeFromCart(slug) : addToCart(slug)
+        }
+        disabled={!product.inStock && !isInCart}
         aria-label={
           !product.inStock
             ? `${product.name} is out of stock`

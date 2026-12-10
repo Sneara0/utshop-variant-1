@@ -35,7 +35,11 @@ export default function NewArrivals() {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {newArrivalProducts.map((product) => (
-            <ProductCard key={product.name} product={product} />
+            <ProductCard
+              key={product.name}
+              product={product}
+              autoRotateImages
+            />
           ))}
         </div>
       </div>

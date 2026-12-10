@@ -1,18 +1,23 @@
 "use client";
 
 import {
+  useCallback,
   createContext,
   useContext,
+  useEffect,
   useMemo,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import {
   getProductVariantSelections,
   getProductBySlug,
   type ProductVariantSelections,
   type Product,
 } from "@/data/products";
+import { CircleCheck } from "lucide-react";
 
 const storageKey = "utshop-store-v1";
 
@@ -32,6 +37,9 @@ type StoreContextValue = {
   cartCount: number;
   wishlistCount: number;
   isReady: boolean;
+  notification: { id: number; message: string } | null;
+  notifications: { id: number; message: string }[];
+  clearNotification: () => void;
   addToCart: (
     slug: string,
     quantity?: number,
@@ -306,6 +314,64 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     getClientSnapshot,
     getServerSnapshot,
   );
+  const [notifications, setNotifications] = useState<{
+    id: number;
+    message: string;
+  }[]>([]);
+  const [toastVisible, setToastVisible] = useState(false);
+  const notification = notifications[0] ?? null;
+  const showNotification = useCallback((message: string) => {
+    setNotifications((current) => [
+      { id: Date.now(), message },
+      ...current,
+    ]);
+    setToastVisible(true);
+  }, []);
+  const clearNotification = useCallback(() => {
+    setNotifications([]);
+  }, []);
+  const handleAddToCart = useCallback(
+    (
+      slug: string,
+      quantity?: number,
+      variants?: ProductVariantSelections,
+    ) => {
+      addToCart(slug, quantity, variants);
+      showNotification("Added to cart");
+    },
+    [showNotification],
+  );
+  const handleRemoveFromCart = useCallback(
+    (slug: string, variants?: ProductVariantSelections) => {
+      removeFromCart(slug, variants);
+      showNotification("Removed from cart");
+    },
+    [showNotification],
+  );
+  const handleToggleWishlist = useCallback(
+    (slug: string) => {
+      const isRemoving = snapshot.wishlist.includes(slug);
+      toggleWishlist(slug);
+      showNotification(
+        isRemoving ? "Removed from wishlist" : "Added to wishlist",
+      );
+    },
+    [showNotification, snapshot.wishlist],
+  );
+  const handleRemoveFromWishlist = useCallback(
+    (slug: string) => {
+      removeFromWishlist(slug);
+      showNotification("Removed from wishlist");
+    },
+    [showNotification],
+  );
+
+  useEffect(() => {
+    if (!toastVisible) return;
+    const timer = window.setTimeout(() => setToastVisible(false), 3000);
+    return () => window.clearTimeout(timer);
+  }, [toastVisible, notification]);
+
   const value = useMemo<StoreContextValue>(() => {
     const cartItems = snapshot.cart.flatMap((item) => {
       const product = getProductBySlug(item.slug);
@@ -322,15 +388,59 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       cartCount: cartItems.reduce((total, item) => total + item.quantity, 0),
       wishlistCount: wishlistItems.length,
       isReady: snapshot.isReady,
-      addToCart,
+      notification,
+      notifications,
+      clearNotification,
+      addToCart: handleAddToCart,
       setCartQuantity,
-      removeFromCart,
-      toggleWishlist,
-      removeFromWishlist,
+      removeFromCart: handleRemoveFromCart,
+      toggleWishlist: handleToggleWishlist,
+      removeFromWishlist: handleRemoveFromWishlist,
     };
-  }, [snapshot]);
+  }, [
+    handleAddToCart,
+    handleRemoveFromCart,
+    handleRemoveFromWishlist,
+    handleToggleWishlist,
+    clearNotification,
+    notification,
+    notifications,
+    snapshot,
+  ]);
 
-  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
+  return (
+    <StoreContext.Provider value={value}>
+      {children}
+      {toastVisible && notification &&
+        createPortal(
+          <div
+            key={notification.id}
+            role="status"
+            aria-live="polite"
+            className="flex min-w-[240px] items-center gap-3 rounded-2xl border border-[#e5e9ef] bg-white px-4 py-3.5 text-[#17253d] shadow-[0_18px_50px_rgba(15,23,42,0.22)]"
+            style={{
+              position: "fixed",
+              top: "96px",
+              right: "24px",
+              zIndex: 2147483647,
+            }}
+          >
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#ecfdf3] text-[#16a34a]">
+              <CircleCheck aria-hidden="true" className="size-5" />
+            </span>
+            <span>
+              <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#16a34a]">
+                UTShop
+              </span>
+              <span className="mt-0.5 block text-sm font-semibold">
+                {notification.message}
+              </span>
+            </span>
+          </div>,
+          document.body,
+        )}
+    </StoreContext.Provider>
+  );
 }
 
 export function useStore() {

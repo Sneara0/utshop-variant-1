@@ -3,7 +3,7 @@ import CategorySection from "@/components/home/CategorySection";
 import ComputerPromoBanners from "@/components/home/ComputerPromoBanners";
 import CategoryProductSections from "@/components/home/CategoryProductSections";
 import NewArrivals from "@/components/home/NewArrivals";
-import PopularProducts from "@/components/home/PopularProducts";
+import BestSellingProducts from "@/components/home/BestSellingProducts";
 import InbertecBanner from "@/components/home/InbertecBanner";
 import AuthorizedBrands from "@/components/home/AuthorizedBrands";
 import PaymentChannels from "@/components/home/PaymentChannels";
@@ -16,7 +16,7 @@ export default function Home() {
       <ComputerPromoBanners />
       <CategoryProductSections />
       <NewArrivals />
-      <PopularProducts />
+      <BestSellingProducts />
       <InbertecBanner />
       <AuthorizedBrands />
       <PaymentChannels />

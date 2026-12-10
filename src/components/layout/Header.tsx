@@ -19,8 +19,14 @@ import { useStore } from "@/components/store/StoreProvider";
 
 export default function Header({ brand }: { brand: React.ReactNode }) {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("Gadget & Entertainment");
-  const { cartCount, wishlistCount } = useStore();
+  const {
+    cartCount,
+    wishlistCount,
+    notifications,
+    clearNotification,
+  } = useStore();
 
   const selectedCategory = categories.find(
     (category) => category.label === activeCategory,
@@ -74,13 +80,77 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
               )}
             </Link>
 
-            <button
-              type="button"
-              className="hidden size-11 cursor-pointer place-items-center rounded-xl border border-transparent text-[#17253d] transition-colors hover:border-[#ff5a1f]/15 hover:bg-[#fff1eb] hover:text-[#ff5a1f] lg:grid"
-              aria-label="Notifications"
-            >
-              <Bell className="size-[22px]" strokeWidth={1.8} />
-            </button>
+            <div className="relative hidden lg:block z-[150]">
+              <button
+                type="button"
+                onClick={() => setNotificationsOpen((open) => !open)}
+                className="relative grid size-11 cursor-pointer place-items-center rounded-xl border border-transparent text-[#17253d] transition-colors hover:border-[#ff5a1f]/15 hover:bg-[#fff1eb] hover:text-[#ff5a1f]"
+                aria-label="Notifications"
+                aria-expanded={notificationsOpen}
+              >
+                <Bell className="size-[22px]" strokeWidth={1.8} />
+                {notifications.length > 0 && (
+                  <span className="absolute right-1 top-1 size-2 rounded-full bg-[#ff5a1f] ring-2 ring-white" />
+                )}
+              </button>
+              {notificationsOpen && (
+                <div className="fixed right-6 top-[180px] z-[200] w-[360px] overflow-hidden rounded-lg border border-[#e5e9ef] bg-white shadow-[0_18px_55px_rgba(15,23,42,0.22)]">
+                  <div className="flex items-center justify-between border-b border-[#e5e9ef] px-5 py-4">
+                    <p className="text-base font-bold text-[#17253d]">
+                      Notifications
+                    </p>
+                    <button
+                      type="button"
+                      onClick={clearNotification}
+                      className="text-xs font-semibold text-[#ff5a1f] transition-colors hover:text-[#e64a1b]"
+                    >
+                      Mark all as read
+                    </button>
+                  </div>
+                  {notifications.length > 0 ? (
+                    <div className="max-h-[280px] space-y-2 overflow-y-auto px-5 py-5">
+                      {notifications.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-start gap-3 rounded-xl border border-[#dcfce7] bg-[#f0fdf4] p-3"
+                        >
+                          <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-[#16a34a] text-white">
+                            <Bell aria-hidden="true" className="size-3.5" />
+                          </span>
+                          <div>
+                            <p className="text-sm font-semibold text-[#17253d]">
+                              {item.message}
+                            </p>
+                            <p className="mt-1 text-[11px] text-[#64748b]">
+                              Updated just now
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="px-5 py-8 text-center">
+                      <Bell
+                        aria-hidden="true"
+                        className="mx-auto size-12 text-[#cbd5e1]"
+                        strokeWidth={1.5}
+                      />
+                      <p className="mt-3 text-sm text-[#64748b]">
+                        No notifications
+                      </p>
+                    </div>
+                  )}
+                  <Link
+                    href="/notifications"
+                    onClick={() => setNotificationsOpen(false)}
+                    className="flex items-center justify-center border-t border-[#e5e9ef] px-5 py-4 text-sm font-semibold text-[#ff5a1f] transition-colors hover:bg-[#fff8f5]"
+                  >
+                    See All Notifications
+                    <ChevronRight aria-hidden="true" className="ml-1 size-4" />
+                  </Link>
+                </div>
+              )}
+            </div>
 
             <Link
               href="/login"

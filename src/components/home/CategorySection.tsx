@@ -107,12 +107,9 @@ export default function CategorySection() {
       <div className="mx-auto max-w-[1320px] px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#ff5a1f]">
-              Browse by interest
-            </p>
             <h2
               id="category-section-title"
-              className="mt-2 text-[30px] font-bold tracking-tight text-[#17253d] sm:text-[36px]"
+              className="text-[30px] font-bold tracking-tight text-[#17253d] sm:text-[36px]"
             >
               Featured categories
             </h2>

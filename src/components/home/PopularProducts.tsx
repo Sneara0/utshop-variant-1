@@ -12,12 +12,9 @@ export default function PopularProducts() {
       <div className="mx-auto max-w-[1320px] px-6 lg:px-8">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#ff5a1f]">
-              Best sellers
-            </p>
             <h2
               id="popular-products-title"
-              className="mt-2 text-[30px] font-bold tracking-tight text-[#17253d] sm:text-[36px]"
+              className="text-[30px] font-bold tracking-tight text-[#17253d] sm:text-[36px]"
             >
               Popular Products
             </h2>

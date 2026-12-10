@@ -14,7 +14,7 @@ export default function TrackOrderForm() {
   return (
     <>
       <form
-        className="mt-7 rounded-2xl border border-[#e8ebf0] bg-[#f8fafc] p-4 sm:p-5"
+        className="mt-8"
         onSubmit={handleSubmit}
       >
         <div className="grid gap-4 sm:grid-cols-2">
@@ -27,7 +27,7 @@ export default function TrackOrderForm() {
               />
               <input
                 autoComplete="off"
-                className="h-12 w-full rounded-xl border border-[#dce1e8] bg-white pl-10 pr-3 text-sm font-medium text-[#17253d] shadow-sm outline-none transition placeholder:font-normal placeholder:text-[#94a3b8] focus:border-[#ff5a1f] focus:ring-4 focus:ring-[#ff5a1f]/10"
+                className="h-[52px] w-full rounded-xl border border-[#dde2ea] bg-[#f8fafc] pl-10 pr-3 text-sm font-medium text-[#17253d] shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] outline-none transition-all placeholder:font-normal placeholder:text-[#94a3b8] hover:border-[#cbd2dc] focus:border-[#ff5a1f] focus:bg-white focus:ring-4 focus:ring-[#ff5a1f]/10"
                 name="orderNumber"
                 onChange={() => setSubmitted(false)}
                 placeholder="e.g. UT-2026-00123"
@@ -46,7 +46,7 @@ export default function TrackOrderForm() {
               />
               <input
                 autoComplete="tel"
-                className="h-12 w-full rounded-xl border border-[#dce1e8] bg-white pl-10 pr-3 text-sm font-medium text-[#17253d] shadow-sm outline-none transition placeholder:font-normal placeholder:text-[#94a3b8] focus:border-[#ff5a1f] focus:ring-4 focus:ring-[#ff5a1f]/10"
+                className="h-[52px] w-full rounded-xl border border-[#dde2ea] bg-[#f8fafc] pl-10 pr-3 text-sm font-medium text-[#17253d] shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] outline-none transition-all placeholder:font-normal placeholder:text-[#94a3b8] hover:border-[#cbd2dc] focus:border-[#ff5a1f] focus:bg-white focus:ring-4 focus:ring-[#ff5a1f]/10"
                 inputMode="tel"
                 name="phone"
                 onChange={() => setSubmitted(false)}
@@ -59,7 +59,7 @@ export default function TrackOrderForm() {
         </div>
 
         <button
-          className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#ff5a1f] px-5 pr-16 text-sm font-bold text-white shadow-[0_6px_14px_rgba(255,90,31,0.2)] transition hover:bg-[#e64a1b] hover:shadow-[0_8px_18px_rgba(255,90,31,0.26)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5a1f] active:scale-[0.99] sm:px-5"
+          className="mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff5a1f] to-[#f24b16] px-5 text-sm font-bold text-white shadow-[0_10px_24px_rgba(255,90,31,0.24)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(255,90,31,0.30)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5a1f] active:translate-y-0"
           type="submit"
         >
           <Search aria-hidden="true" className="size-4" />

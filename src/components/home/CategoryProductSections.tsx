@@ -24,12 +24,9 @@ export default function CategoryProductSections() {
       <div className="mx-auto max-w-[1320px] px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#ff5a1f]">
-              Find your fit
-            </p>
             <h2
               id="category-products-title"
-              className="mt-2 text-[30px] font-bold tracking-tight text-[#17253d] sm:text-[36px]"
+              className="text-[30px] font-bold tracking-tight text-[#17253d] sm:text-[36px]"
             >
               Explore Products by Category
             </h2>
@@ -61,12 +58,9 @@ export default function CategoryProductSections() {
               >
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#94a3b8]">
-                      Shop by department
-                    </p>
                     <h3
                       id={`home-category-title-${index}`}
-                      className="mt-1 text-[18px] font-bold leading-6 text-[#17253d] sm:text-[20px]"
+                      className="text-[18px] font-bold leading-6 text-[#17253d] sm:text-[20px]"
                     >
                       {category.label}
                     </h3>
@@ -90,6 +84,7 @@ export default function CategoryProductSections() {
                       product={product}
                       compact
                       flat
+                      autoRotateImages
                     />
                   ))}
                 </div>

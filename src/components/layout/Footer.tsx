@@ -4,6 +4,7 @@ import {
   CircleHelp,
   ExternalLink,
   FileText,
+  MapPin,
   Mail,
   Package,
   Phone,
@@ -42,70 +43,63 @@ const linkClass =
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#111827] text-white">
-      <div className="mx-auto grid max-w-[1320px] gap-10 px-6 py-10 sm:grid-cols-2 sm:gap-x-12 sm:gap-y-12 lg:grid-cols-[1.15fr_1.1fr_1.1fr_1.2fr] lg:gap-12 lg:px-8 lg:py-12">
-        <section aria-label="Newsletter">
+    <footer className="relative overflow-hidden bg-[#111827] text-white">
+      <div
+        aria-hidden="true"
+        className="absolute -right-24 -top-40 size-[420px] rounded-full bg-[#ff5a1f]/10 blur-3xl"
+      />
+      <div className="mx-auto grid max-w-[1320px] gap-10 px-6 py-12 sm:grid-cols-2 sm:gap-x-12 sm:gap-y-12 lg:grid-cols-[1.35fr_0.8fr_0.9fr_1fr] lg:gap-12 lg:px-8 lg:py-14">
+        <section aria-label="Newsletter" className="sm:col-span-2 lg:col-span-1">
           <Link
             href="/"
             className="inline-flex items-center gap-2"
             aria-label="UTShop home"
           >
             <Image
-              src="/logo/icon-512x512.png"
+              src="/auth/utshop-icon.png"
               alt=""
-              width={34}
-              height={34}
-              className="size-[34px] rounded-sm bg-white object-contain"
+              width={32}
+              height={32}
+              className="size-[34px]"
             />
-            <span className="text-[23px] font-extrabold tracking-tight">
-              <span className="text-[#ff5a1f]">ut</span>shop
-            </span>
+            <Image
+              src="/auth/utshop-heading.png"
+              alt="UTShop"
+              width={256}
+              height={83}
+              className="h-auto w-[150px]"
+            />
           </Link>
-          <p className="mt-5 max-w-[270px] text-sm leading-6 text-[#ff5a1f]">
-            Get your special offers, Coupons &amp; More...
+          <p className="mt-5 max-w-[340px] text-sm leading-6 text-white/65">
+            Shop smarter with practical tech, useful updates, and members-only
+            offers from UTShop.
           </p>
-          <div
-            className="mt-4 inline-flex overflow-hidden rounded-md bg-white text-xs"
-            role="group"
-            aria-label="Newsletter subscription options"
-          >
-            <button
-              type="button"
-              aria-pressed="true"
-              className="bg-[#ff5a1f] px-3 py-2 font-medium text-white"
-            >
-              Subscribe
-            </button>
-            <button
-              type="button"
-              aria-pressed="false"
-              className="px-3 py-2 font-medium text-[#374151]"
-            >
-              Unsubscribe
-            </button>
-          </div>
-          <div className="mt-4 flex max-w-[320px] flex-col gap-3">
+          <div className="mt-6 max-w-[360px]">
             <label htmlFor="footer-email" className="sr-only">
               Your email address
             </label>
-            <input
-              id="footer-email"
-              type="email"
-              placeholder="Your email address"
-              className="h-[42px] rounded-lg border border-[#d1d5db] bg-white px-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7280] focus:border-[#ff5a1f] focus:ring-2 focus:ring-[#ff5a1f]/30"
-            />
-            <button
-              type="button"
-              className="h-[42px] rounded-lg border border-white bg-[#ff5a1f] text-sm font-medium text-white transition-colors hover:bg-[#e64a1b]"
-            >
-              Subscribe
-            </button>
+            <div className="flex rounded-xl border border-white/15 bg-white/[0.06] p-1.5 backdrop-blur">
+              <input
+                id="footer-email"
+                type="email"
+                placeholder="Enter your email"
+                className="min-w-0 flex-1 rounded-lg bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/45"
+              />
+              <button
+                type="button"
+                className="rounded-lg bg-[#ff5a1f] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#e64a1b]"
+              >
+                Subscribe
+              </button>
+            </div>
           </div>
         </section>
 
         <nav aria-label="Quick links">
-          <h2 className="text-sm font-bold text-[#ff5a1f]">Quick Links</h2>
-          <ul className="mt-6 space-y-4">
+          <h2 className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#ff7a45]">
+            Quick links
+          </h2>
+          <ul className="mt-5 space-y-3.5">
             {quickLinks.map(({ label, href, icon: Icon }) => (
               <li key={label}>
                 <Link href={href} className={linkClass}>
@@ -121,8 +115,10 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Customer service">
-          <h2 className="text-sm font-bold text-[#ff5a1f]">Customer Service</h2>
-          <ul className="mt-6 space-y-4">
+          <h2 className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#ff7a45]">
+            Customer service
+          </h2>
+          <ul className="mt-5 space-y-3.5">
             {serviceLinks.map(({ label, href, icon: Icon }) => (
               <li key={label}>
                 <a href={href} className={linkClass}>
@@ -144,8 +140,10 @@ export default function Footer() {
         </nav>
 
         <section aria-label="Contact information">
-          <h2 className="text-sm font-bold text-[#ff5a1f]">Contact Info</h2>
-          <ul className="mt-6 space-y-4">
+          <h2 className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#ff7a45]">
+            Contact info
+          </h2>
+          <ul className="mt-5 space-y-4">
             <li>
               <a href="mailto:info@utechinfusion.com" className={linkClass}>
                 <Mail className="size-4 shrink-0 text-[#ff5a1f]" />
@@ -158,26 +156,15 @@ export default function Footer() {
                 +880 1329 654996
               </a>
             </li>
-            <li>
-              <a
-                href="https://www.facebook.com/"
-                target="_blank"
-                rel="noreferrer"
-                className={linkClass}
-              >
-                <ExternalLink className="size-4 shrink-0 text-[#ff5a1f]" />
-                Facebook Messenger
-                <ExternalLink
-                  aria-hidden="true"
-                  className="size-3 text-white/80"
-                />
-              </a>
+            <li className="flex items-start gap-2 text-sm leading-6 text-white/90">
+              <MapPin className="mt-1 size-4 shrink-0 text-[#ff5a1f]" />
+              <span>Dhaka, Bangladesh</span>
             </li>
           </ul>
         </section>
       </div>
 
-      <div className="border-t border-white/15">
+      <div className="border-t border-white/10 bg-black/10">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-8">
           <nav
             aria-label="Legal links"
@@ -201,15 +188,19 @@ export default function Footer() {
                 aria-label="UTShop home"
               >
                 <Image
-                  src="/logo/icon-512x512.png"
+                  src="/auth/utshop-icon.png"
                   alt=""
                   width={32}
                   height={32}
-                  className="size-8 rounded-sm bg-white object-contain"
+                  className="size-8"
                 />
-                <span className="text-xl font-extrabold tracking-tight">
-                  <span className="text-[#ff5a1f]">ut</span>shop
-                </span>
+                <Image
+                  src="/auth/utshop-heading.png"
+                  alt="UTShop"
+                  width={256}
+                  height={83}
+                  className="h-auto w-[120px]"
+                />
               </Link>
               <p className="text-sm text-white/60">
                 © 2026 All rights reserved.
@@ -261,7 +252,7 @@ export default function Footer() {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat with UTShop on WhatsApp"
-        className="fixed bottom-6 right-6 z-50 grid size-[60px] place-items-center rounded-full bg-[#25D366] text-white shadow-[0_0_0_10px_rgba(37,211,102,0.28)] transition-transform hover:scale-105"
+        className="fixed bottom-5 right-5 z-50 grid size-[42px] place-items-center rounded-full bg-[#25D366] text-white shadow-[0_0_0_8px_rgba(37,211,102,0.24)] transition-transform hover:scale-105 sm:bottom-6 sm:right-6 sm:size-[60px] lg:bottom-32"
       >
         <svg
           aria-hidden="true"

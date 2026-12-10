@@ -82,8 +82,8 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
               <Bell className="size-[22px]" strokeWidth={1.8} />
             </button>
 
-            <button
-              type="button"
+            <Link
+              href="/login"
               aria-label="Login or registration"
               className="ml-1 flex size-10 cursor-pointer items-center justify-center rounded-full bg-[#17253d] p-1 text-white transition-colors hover:bg-[#ff5a1f] lg:h-11 lg:w-auto lg:justify-start lg:gap-2 lg:px-4"
             >
@@ -95,7 +95,7 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
                 <span className="mx-1 text-white/60">or</span>
                 <span>Registration</span>
               </span>
-            </button>
+            </Link>
           </nav>
         </div>
       </div>

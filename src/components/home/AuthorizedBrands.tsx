@@ -67,13 +67,9 @@ export default function AuthorizedBrands() {
       <div className="mx-auto max-w-[1320px] px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff5a1f]">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff5a1f]" />
-              Trusted technology partners
-            </p>
             <h2
               id="authorized-brands-title"
-              className="mt-1 text-[27px] font-bold tracking-tight text-[#17253d] sm:text-[32px]"
+              className="text-[27px] font-bold tracking-tight text-[#17253d] sm:text-[32px]"
             >
               Authorized Brands
             </h2>

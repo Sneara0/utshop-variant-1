@@ -139,11 +139,11 @@ export default function CheckoutForm({
     (total, { product, quantity }) => total + product.price * quantity,
     0,
   );
-  const deliveryFee = selectedDistrict
-    ? selectedDistrict === "Dhaka"
+  const deliveryFee = !selectedDistrict
+    ? 0
+    : selectedDistrict === "Dhaka"
       ? 150
-      : 180
-    : null;
+      : 180;
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -313,7 +313,7 @@ export default function CheckoutForm({
                         className={`relative grid h-10 w-[72px] shrink-0 place-items-center overflow-hidden rounded-lg border ${
                           method.logo
                             ? "border-[#edf0f4] bg-white"
-                            : "border-transparent bg-[#17253d] text-white"
+                            : "border-[#edf0f4] bg-white text-[#17253d]"
                         }`}
                       >
                         {method.logo ? (
@@ -422,18 +422,12 @@ export default function CheckoutForm({
               <div className="flex justify-between gap-4 text-[#64748b]">
                 <dt>Delivery fee</dt>
                 <dd className="font-semibold text-[#17253d]">
-                  {deliveryFee === null
-                    ? "Select a district"
-                    : formatPrice(deliveryFee)}
+                  {formatPrice(deliveryFee)}
                 </dd>
               </div>
               <div className="flex justify-between gap-4 border-t border-[#edf0f4] pt-3 font-bold text-[#17253d]">
                 <dt>Total</dt>
-                <dd>
-                  {deliveryFee === null
-                    ? "—"
-                    : formatPrice(subtotal + deliveryFee)}
-                </dd>
+                <dd>{formatPrice(subtotal + deliveryFee)}</dd>
               </div>
             </dl>
 

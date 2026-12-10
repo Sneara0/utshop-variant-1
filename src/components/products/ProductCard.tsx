@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, Heart, ShoppingCart } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getProductSlug, type Product } from "@/data/products";
 import { useStore } from "@/components/store/StoreProvider";
 import ProductQuickView from "@/components/products/ProductQuickView";
@@ -13,15 +13,19 @@ export default function ProductCard({
   compact = false,
   flat = false,
   demoDiscountPercent,
+  autoRotateImages = false,
 }: {
   product: Product;
   compact?: boolean;
   flat?: boolean;
   demoDiscountPercent?: number;
+  autoRotateImages?: boolean;
 }) {
   const [quickViewOpen, setQuickViewOpen] = useState(false);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const slug = getProductSlug(product.name);
   const productHref = `/product/${slug}`;
+  const imageSources = [product.image, ...(product.gallery ?? [])];
   const offerPrice =
     demoDiscountPercent === undefined
       ? undefined
@@ -37,6 +41,18 @@ export default function ProductCard({
     (item) => getProductSlug(item.name) === slug,
   );
   const isInCart = cartItems.some((item) => item.slug === slug);
+
+  useEffect(() => {
+    if (!autoRotateImages || imageSources.length <= 1) return;
+
+    const timer = window.setTimeout(() => {
+      setActiveImageIndex(
+        (index) => (index + 1) % imageSources.length,
+      );
+    }, 3000);
+
+    return () => window.clearTimeout(timer);
+  }, [activeImageIndex, autoRotateImages, imageSources.length]);
 
   return (
     <article
@@ -57,7 +73,8 @@ export default function ProductCard({
           className="absolute inset-0"
         >
           <Image
-            src={product.image}
+            key={imageSources[activeImageIndex]}
+            src={imageSources[activeImageIndex]}
             alt={product.imageAlt}
             fill
             sizes={

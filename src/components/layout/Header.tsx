@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Bell,
@@ -20,6 +20,7 @@ import { useStore } from "@/components/store/StoreProvider";
 export default function Header({ brand }: { brand: React.ReactNode }) {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const notificationRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState("Gadget & Entertainment");
   const {
     cartCount,
@@ -31,6 +32,29 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
   const selectedCategory = categories.find(
     (category) => category.label === activeCategory,
   );
+
+  useEffect(() => {
+    if (!notificationsOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        notificationRef.current &&
+        !notificationRef.current.contains(event.target as Node)
+      ) {
+        setNotificationsOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setNotificationsOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [notificationsOpen]);
 
   return (
     <header id="top" className="sticky top-0 z-[100] w-full bg-white text-[#17253d]">
@@ -80,7 +104,11 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
               )}
             </Link>
 
-            <div className="relative hidden lg:block z-[150]">
+            <div
+              ref={notificationRef}
+              onMouseEnter={() => setNotificationsOpen(true)}
+              className="relative hidden lg:block z-[150]"
+            >
               <button
                 type="button"
                 onClick={() => setNotificationsOpen((open) => !open)}
@@ -94,7 +122,7 @@ export default function Header({ brand }: { brand: React.ReactNode }) {
                 )}
               </button>
               {notificationsOpen && (
-                <div className="fixed right-6 top-[180px] z-[200] w-[360px] overflow-hidden rounded-lg border border-[#e5e9ef] bg-white shadow-[0_18px_55px_rgba(15,23,42,0.22)]">
+                <div className="absolute right-0 top-[52px] z-[200] w-[360px] overflow-hidden rounded-lg border border-[#e5e9ef] bg-white shadow-[0_18px_55px_rgba(15,23,42,0.22)]">
                   <div className="flex items-center justify-between border-b border-[#e5e9ef] px-5 py-4">
                     <p className="text-base font-bold text-[#17253d]">
                       Notifications

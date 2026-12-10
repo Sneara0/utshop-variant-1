@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   Banknote,
+  CircleCheck,
   CreditCard,
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -132,7 +133,7 @@ export default function CheckoutForm({
   backHref,
   backLabel,
 }: CheckoutFormProps) {
-  const [showNotice, setShowNotice] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("cod");
   const [selectedDistrict, setSelectedDistrict] = useState("");
   const subtotal = items.reduce(
@@ -144,10 +145,20 @@ export default function CheckoutForm({
     : selectedDistrict === "Dhaka"
       ? 150
       : 180;
+  const isMobilePayment =
+    paymentMethod === "bkash" ||
+    paymentMethod === "nagad" ||
+    paymentMethod === "rocket";
+  const mobilePaymentLabel =
+    paymentMethod === "bkash"
+      ? "bKash"
+      : paymentMethod === "nagad"
+        ? "Nagad"
+        : "Rocket";
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setShowNotice(true);
+    setShowSuccess(true);
   };
 
   return (
@@ -242,7 +253,7 @@ export default function CheckoutForm({
                     name="district"
                     onChange={(event) => {
                       setSelectedDistrict(event.target.value);
-                      setShowNotice(false);
+                      setShowSuccess(false);
                     }}
                     required
                     value={selectedDistrict}
@@ -304,7 +315,7 @@ export default function CheckoutForm({
                         name="paymentMethod"
                         onChange={() => {
                           setPaymentMethod(method.id);
-                          setShowNotice(false);
+                          setShowSuccess(false);
                         }}
                         type="radio"
                         value={method.id}
@@ -340,21 +351,60 @@ export default function CheckoutForm({
                   ))}
                 </div>
               </fieldset>
+              {isMobilePayment && (
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <label className="block text-xs font-semibold text-[#334155]">
+                    {mobilePaymentLabel} Number{" "}
+                    <span className="text-[#dc2626]">*</span>
+                    <input
+                      autoComplete="tel"
+                      className={fieldClassName}
+                      inputMode="tel"
+                      name="mobilePaymentNumber"
+                      placeholder="01XXXXXXXXX"
+                      required
+                      type="tel"
+                    />
+                  </label>
+                  <label className="block text-xs font-semibold text-[#334155]">
+                    Transaction ID <span className="text-[#dc2626]">*</span>
+                    <input
+                      autoComplete="off"
+                      className={fieldClassName}
+                      name="transactionId"
+                      placeholder="Enter your transaction ID"
+                      required
+                      type="text"
+                    />
+                  </label>
+                </div>
+              )}
               <p className="mt-3 rounded-xl border border-[#e5e9ef] bg-[#f8fafc] px-4 py-3 text-xs leading-5 text-[#64748b]">
                 Payment selection is for display only. Checkout is not
                 connected, so no payment will be processed.
               </p>
             </section>
 
-            {showNotice && (
-              <p
-                className="rounded-xl border border-[#f4d7a1] bg-[#fff9ed] px-4 py-3 text-xs leading-5 text-[#805b18]"
+            {showSuccess && (
+              <div
+                className="flex items-start gap-3 rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-[#166534]"
                 role="status"
               >
-                Checkout is not connected yet. Your details and selected
-                payment method have not been submitted, and no payment has
-                been processed.
-              </p>
+                <CircleCheck
+                  aria-hidden="true"
+                  className="mt-0.5 size-5 shrink-0"
+                />
+                <div>
+                  <p className="text-sm font-bold">
+                    {paymentMethod === "cod"
+                      ? "Order placed successfully"
+                      : "Payment successful"}
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-[#15803d]">
+                    Demo checkout completed. No real payment was processed.
+                  </p>
+                </div>
+              </div>
             )}
 
             <button

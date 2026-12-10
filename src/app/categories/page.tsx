@@ -10,6 +10,26 @@ import { categoryDirectoryItems } from "@/data/category-directory";
 
 const itemsPerPage = 25;
 
+function getPaginationPages(currentPage: number, totalPages: number) {
+  if (currentPage <= 3) {
+    return [1, 2, 3, "...", totalPages];
+  }
+
+  if (currentPage >= totalPages - 2) {
+    return [1, "...", totalPages - 2, totalPages - 1, totalPages];
+  }
+
+  return [
+    1,
+    "...",
+    currentPage - 1,
+    currentPage,
+    currentPage + 1,
+    "...",
+    totalPages,
+  ];
+}
+
 export default function CategoriesPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -133,8 +153,9 @@ export default function CategoriesPage() {
                 >
                   Previous
                 </button>
-                {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-                  (page) => (
+                {getPaginationPages(currentPage, totalPages).map(
+                  (page, index) =>
+                    typeof page === "number" ? (
                     <button
                       key={page}
                       type="button"
@@ -149,7 +170,15 @@ export default function CategoriesPage() {
                     >
                       {page}
                     </button>
-                  ),
+                    ) : (
+                      <span
+                        key={`ellipsis-${index}`}
+                        aria-hidden="true"
+                        className="grid size-10 place-items-center text-sm font-semibold text-[#94a3b8]"
+                      >
+                        ...
+                      </span>
+                    ),
                 )}
                 <button
                   type="button"

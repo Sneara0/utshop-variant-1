@@ -36,7 +36,7 @@ export default function PopularProducts() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {products.slice(0, 15).map((product) => (
+          {products.slice(0, 12).map((product) => (
             <ProductCard key={product.name} product={product} compact />
           ))}
         </div>

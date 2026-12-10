@@ -1,6 +1,7 @@
 import HeroSlider from "@/components/home/HeroSlider";
 import CategorySection from "@/components/home/CategorySection";
 import ComputerPromoBanners from "@/components/home/ComputerPromoBanners";
+import SmartHomeBanner from "@/components/home/SmartHomeBanner";
 import CategoryProductSections from "@/components/home/CategoryProductSections";
 import NewArrivals from "@/components/home/NewArrivals";
 import BestSellingProducts from "@/components/home/BestSellingProducts";
@@ -14,8 +15,10 @@ export default function Home() {
       <HeroSlider />
       <CategorySection />
       <ComputerPromoBanners />
+     
       <CategoryProductSections />
       <NewArrivals />
+       <SmartHomeBanner />
       <BestSellingProducts />
       <InbertecBanner />
       <AuthorizedBrands />
